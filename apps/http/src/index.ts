@@ -1,27 +1,11 @@
-import express from "express";
-import dotenv from "dotenv";
-import cors from "cors";
-import { createroom, getrooms, signin, signup } from "./controlller/controller";
-import { authmiddleware } from "./middleware/middleware";
-const app = express();
-dotenv.config();
+import { env } from "./env";
+import { createApp } from "./app";
+import { connectRedis } from "./lib/redis";
 
-app.use(express.json());
-app.use(
-  cors({
-    origin: "*",
-  }),
-);
+connectRedis().catch((err) => console.error("Redis unavailable, live updates disabled:", err.message));
 
-app.get("/healthcheck", (req, res) => {
-  res.send("working");
+createApp().listen(env.PORT, () => {
+  console.log(`HTTP API listening on :${env.PORT}`);
 });
 
-app.post("/signup", signup);
-app.post("/signin", signin);
-app.post("/createroom", authmiddleware, createroom);
-app.get("/getrooms", getrooms);
-
-app.listen(process.env.PORT, () => {
-  console.log("connected to http");
-});
+process.on("unhandledRejection", (err) => console.error("Unhandled rejection:", err));
