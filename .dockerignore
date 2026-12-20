@@ -1,8 +1,9 @@
-node_modules
 **/node_modules
-npm-debug.log
-Dockerfile*
-.dockerignore
+**/.next
+**/.turbo
+**/.env
+**/.env.local
+**/.env.prod
+**/*.log
 .git
-.gitignore
-.env
+apps/ws/test/*.local.mjs

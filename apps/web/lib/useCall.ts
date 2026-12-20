@@ -126,15 +126,16 @@ export function useCall(socket: RoomSocket | null, roomId: string, onError?: (ms
   );
 
   /** After an offer arrives, attach our tracks to the transceivers it created. */
-  const attachLocalTracks = (pc: RTCPeerConnection) => {
+  const attachLocalTracks = useCallback((pc: RTCPeerConnection) => {
     for (const t of pc.getTransceivers()) {
       const kind = t.receiver.track?.kind;
-      const track = kind === "audio" ? local.current?.getAudioTracks()[0] ?? null : kind === "video" ? currentVideoTrack() : null;
+      const video = screenTrack.current ?? camTrack.current;
+      const track = kind === "audio" ? local.current?.getAudioTracks()[0] ?? null : kind === "video" ? video : null;
       t.direction = "sendrecv";
       void t.sender.replaceTrack(track);
       if (local.current) t.sender.setStreams?.(local.current);
     }
-  };
+  }, []);
 
   const handleSignal = useCallback(
     async (from: string, s: RtcSignal) => {
@@ -159,7 +160,7 @@ export function useCall(socket: RoomSocket | null, roomId: string, onError?: (ms
         console.error("WebRTC signalling failed", err);
       }
     },
-    [createConn, signal],
+    [createConn, signal, attachLocalTracks],
   );
 
   const callPeer = useCallback(

@@ -1,6 +1,13 @@
 # CanvasCraft: audit and upgrade plan
 
-_Written 2026-12-21, from a full read of the codebase. Nothing has been changed yet._
+> **Status (21 Dec 2026): all phases done.** Every item below is implemented and committed locally (nothing pushed).
+> Checks: the e2e suite (59 checks) passes, type checks and lint are clean, and the production `next build` succeeds.
+> Browser-tested: landing (desktop and mobile), sign-up, dashboard, drawing, two-user live sync, chat, members and roles, recording and replay, and the call panel's no-camera fallback.
+> Not browser-tested: a real two-person video call with camera and microphone (the browser pane blocks devices); the signalling is covered by the e2e suite.
+> Security passes 1 and 2 are summarised in the README's Security section.
+
+
+_Written 2026-12-21, from a full read of the codebase, before any changes._
 
 ## 1. What exists today
 

@@ -12,8 +12,15 @@ import { errorHandler, HttpError, notFound } from "./lib/errors";
 export function createApp() {
   const app = express();
   app.disable("x-powered-by");
-  // Only trust X-Forwarded-For from a proxy on this machine (the Next.js dev server / reverse proxy).
-  app.set("trust proxy", process.env.TRUST_PROXY ?? "loopback");
+  // TRUST_PROXY is the number of reverse proxies in front of Next.js. Next's /api rewrite
+  // forwards X-Forwarded-For as it received it (it only fills it in when absent), so it does
+  // not count as a hop. Express takes the client IP that many entries from the right, and
+  // anything a client prepends is ignored, provided the outer proxy appends the real address
+  // (nginx: $proxy_add_x_forwarded_for; Caddy does this by default). Without such a proxy,
+  // clients control the header, so per-IP limits can be dodged; the per-account sign-in
+  // limiter still applies. Non-numeric values (IP lists, "loopback") are passed to Express as-is.
+  const trust = process.env.TRUST_PROXY ?? "1";
+  app.set("trust proxy", /^\d+$/.test(trust) ? Number(trust) : trust);
 
   app.use(helmet());
   app.use(

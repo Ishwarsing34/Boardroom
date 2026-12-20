@@ -622,7 +622,6 @@ const Board = forwardRef<BoardHandle, Props>(function Board(props, ref) {
       cleanup?.();
     };
     // The canvas is created once per room; props are read through propsRef.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.roomId]);
 
   /* -------- react to prop changes -------- */
@@ -644,7 +643,8 @@ const Board = forwardRef<BoardHandle, Props>(function Board(props, ref) {
       return;
     }
     const canvas = canvasRef.current;
-    if (!canvas || !props.editable) return;
+    // Read through the ref: becoming editable must not restyle the selection.
+    if (!canvas || !propsRef.current.editable) return;
     const objs = canvas.getActiveObjects() as BoardObject[];
     if (objs.length === 0) return;
     for (const o of objs) {

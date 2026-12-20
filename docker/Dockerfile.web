@@ -1,0 +1,29 @@
+# Next.js web app.
+#   docker build -f docker/Dockerfile.web --build-arg NEXT_PUBLIC_WS_URL=wss://ws.example.com .
+FROM node:22-slim
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
+RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
+WORKDIR /app
+COPY . .
+RUN pnpm install --frozen-lockfile
+
+# Both are read at build time: the WS URL is inlined into the client bundle,
+# and the /api rewrite target is fixed when Next builds its routes.
+ARG NEXT_PUBLIC_WS_URL
+ARG API_INTERNAL_URL=http://http:3001
+ARG NEXT_PUBLIC_TURN_URL=
+ARG NEXT_PUBLIC_TURN_USERNAME=
+ARG NEXT_PUBLIC_TURN_CREDENTIAL=
+ENV NEXT_PUBLIC_WS_URL=$NEXT_PUBLIC_WS_URL \
+    API_INTERNAL_URL=$API_INTERNAL_URL \
+    NEXT_PUBLIC_TURN_URL=$NEXT_PUBLIC_TURN_URL \
+    NEXT_PUBLIC_TURN_USERNAME=$NEXT_PUBLIC_TURN_USERNAME \
+    NEXT_PUBLIC_TURN_CREDENTIAL=$NEXT_PUBLIC_TURN_CREDENTIAL \
+    NEXT_TELEMETRY_DISABLED=1
+RUN pnpm --filter web build
+
+ENV NODE_ENV=production
+USER node
+WORKDIR /app/apps/web
+EXPOSE 3000
+CMD ["pnpm", "start", "--port", "3000"]

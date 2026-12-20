@@ -13,10 +13,10 @@
     "@repo/common": "workspace:*",
     "@repo/db": "workspace:*",
     "dotenv": "^16.5.0",
-    "jsonwebtoken": "^9.0.2",
+    "jsonwebtoken": "^9.0.3",
     "redis": "^5.5.6",
     "tsx": "^4.20.0",
-    "ws": "^8.18.2",
+    "ws": "^8.23.4",
     "zod": "^3.24.0"
   },
   "devDependencies": {
