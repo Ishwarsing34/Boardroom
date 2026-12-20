@@ -42,3 +42,6 @@ yarn-error.log*
 
 # Local logs
 *.log
+bob.log
+apps/ws/test/*.local.mjs
+.claude/settings.local.json
