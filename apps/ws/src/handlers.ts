@@ -169,6 +169,11 @@ export async function handleMessage(conn: Conn, msg: ClientMessage) {
 
     case "chat:send": {
       if (!roleIn(conn, msg.roomId)) return;
+      // Anyone with the link can chat, so keep it to 5 messages per 5 seconds per socket.
+      const now = Date.now();
+      conn.chatTimes = conn.chatTimes.filter((t) => now - t < 5000);
+      if (conn.chatTimes.length >= 5) return err(conn, "chat_rate_limited", "You're sending messages too fast");
+      conn.chatTimes.push(now);
       const saved = await prismaClient.message.create({
         data: { roomId: msg.roomId, userId: conn.userId, content: msg.content },
         select: { id: true, content: true, createdAt: true },

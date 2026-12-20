@@ -23,6 +23,21 @@ const credentialLimiter = rateLimit({
   message: { error: "Too many attempts, try again later", code: "rate_limited" },
 });
 
+// Per-account limit: stops password guessing on one account even if the attacker rotates IPs
+// (or spoofs X-Forwarded-For). Only failed attempts count.
+const accountLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  keyGenerator: (req) => {
+    const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase().slice(0, 254) : "";
+    return `acct:${email}`;
+  },
+  message: { error: "Too many attempts for this account, try again later", code: "rate_limited" },
+});
+
 // Compared against when the email is unknown, so response time does not reveal which emails exist.
 const DUMMY_HASH = bcrypt.hashSync("not-a-real-password", 10);
 
@@ -47,7 +62,7 @@ authRouter.post("/signup", credentialLimiter, async (req, res) => {
   res.status(201).json({ user: publicUser(user) });
 });
 
-authRouter.post("/signin", credentialLimiter, async (req, res) => {
+authRouter.post("/signin", credentialLimiter, accountLimiter, async (req, res) => {
   const body = SigninSchema.parse(req.body);
   const user = await prismaClient.user.findUnique({ where: { email: body.email } });
   const ok = await bcrypt.compare(body.password, user?.password ?? DUMMY_HASH);

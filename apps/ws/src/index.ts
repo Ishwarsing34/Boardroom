@@ -153,6 +153,7 @@ function onConnection(ws: WebSocket, userId: string, username: string) {
     lastRefill: Date.now(),
     lastCursor: 0,
     lastTyping: 0,
+    chatTimes: [],
     invalid: 0,
   };
   conns.add(conn);

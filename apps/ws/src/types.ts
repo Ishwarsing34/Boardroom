@@ -16,6 +16,8 @@ export interface Conn {
   lastRefill: number;
   lastCursor: number;
   lastTyping: number;
+  /** Recent chat send times, for the chat flood limit. */
+  chatTimes: number[];
   invalid: number;
 }
 

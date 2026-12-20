@@ -24,6 +24,7 @@ function check(name: string, ok: boolean, extra?: unknown) {
 class Client {
   cookie = "";
   rawCookie = "";
+  ip = `10.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
   constructor(public name: string) {}
   async req(method: string, path: string, body?: unknown, headers: Record<string, string> = {}) {
     const res = await fetch(API + path, {
@@ -31,6 +32,7 @@ class Client {
       headers: {
         "content-type": "application/json",
         origin: ORIGIN,
+        "x-forwarded-for": this.ip,
         ...(this.cookie ? { cookie: this.cookie } : {}),
         ...headers,
       },
@@ -139,6 +141,13 @@ async function main() {
   check("rooms need auth", r.status === 401, r);
   r = await new Client("x").req("GET", "/auth/me", undefined, { cookie: "cc_session=eyJhbGciOiJub25lIn0.eyJzdWIiOiJ4In0." });
   check("forged alg=none token rejected", r.status === 401, r);
+  let lockedOut = false;
+  for (let i = 0; i < 12; i++) {
+    const attacker = new Client("attacker"); // new IP every attempt
+    const res = await attacker.req("POST", "/auth/signin", { email: `bob-${tag}@test.dev`, password: `guess-${i}` });
+    if (res.status === 429) lockedOut = true;
+  }
+  check("password guessing on one account is limited even with rotating IPs", lockedOut);
   r = await alice.req("POST", "/rooms", { name: "x" }, { origin: "https://evil.example" });
   check("cross-origin POST blocked", r.status === 403, r);
 
@@ -258,6 +267,9 @@ async function main() {
   b.send({ type: "chat:send", roomId, content: "<img src=x onerror=alert(1)> hi" });
   const chat = await a.waitFor((m) => m.type === "chat:message");
   check("chat message delivered (rendered as text by React)", chat.message.username === "Bob");
+  for (let i = 0; i < 8; i++) b.send({ type: "chat:send", roomId, content: `spam ${i}` });
+  const chatLimited = await b.waitFor((m) => m.code === "chat_rate_limited").then(() => true, () => false);
+  check("chat flood is limited", chatLimited);
   r = await alice.req("GET", `/rooms/${roomId}/messages`);
   check("chat history stored", r.json.messages.length >= 1, r);
   r = await eve.req("GET", `/rooms/${roomId}/messages`);

@@ -119,3 +119,23 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* ---- CanvasCraft ---- */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: "Instrument Serif", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+::selection { background: #facc15; color: #09090b; }
+
+/* Shery.js mouse follower: keep it subtle and above everything. */
+.mousefollower { z-index: 9999 !important; mix-blend-mode: difference; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mousefollower { display: none !important; }
+}

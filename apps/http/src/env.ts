@@ -7,10 +7,8 @@ const EnvSchema = z.object({
   JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
   REDIS_URL: z.string().default("redis://localhost:6379"),
   WEB_ORIGIN: z.string().default("http://localhost:3005"),
-  COOKIE_SECURE: z
-    .enum(["true", "false"])
-    .default("false")
-    .transform((v) => v === "true"),
+  /** Defaults to true in production so the session cookie is never sent over plain HTTP. */
+  COOKIE_SECURE: z.enum(["true", "false"]).optional(),
   NODE_ENV: z.string().default("development"),
 });
 
@@ -19,5 +17,8 @@ if (!parsed.success) {
   console.error("Invalid environment:", parsed.error.flatten().fieldErrors);
   process.exit(1);
 }
-export const env = parsed.data;
+export const env = {
+  ...parsed.data,
+  COOKIE_SECURE: parsed.data.COOKIE_SECURE ? parsed.data.COOKIE_SECURE === "true" : parsed.data.NODE_ENV === "production",
+};
 export const allowedOrigins = env.WEB_ORIGIN.split(",").map((s) => s.trim()).filter(Boolean);
