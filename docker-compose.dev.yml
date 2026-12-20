@@ -1,0 +1,25 @@
+# Local services for development: `docker compose -f docker-compose.dev.yml up -d`
+# Ports are bound to 127.0.0.1 only, so they are not reachable from the network.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: canvascraft
+      POSTGRES_PASSWORD: canvascraft
+      POSTGRES_DB: canvascraft
+    ports:
+      - "127.0.0.1:5544:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U canvascraft"]
+      interval: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:6390:6379"
+
+volumes:
+  pgdata:
