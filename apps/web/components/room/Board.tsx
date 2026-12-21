@@ -1,10 +1,12 @@
 "use client";
-import { boardBackground } from "~/lib/useTheme";
+import { boardBackground, useTheme } from "~/lib/useTheme";
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import type { Canvas as FabricCanvas, FabricObject, TPointerEventInfo, TPointerEvent } from "fabric";
 import type { BoardElement, ServerMessage } from "@repo/common";
 import type { RoomSocket } from "~/lib/roomSocket";
 import {
+  adaptAllInk,
+  adaptInk,
   applyClear,
   applyDelete,
   applyUpsert,
@@ -60,6 +62,7 @@ const Board = forwardRef<BoardHandle, Props>(function Board(props, ref) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasElRef = useRef<HTMLCanvasElement>(null);
   const canvasRef = useRef<FabricCanvas | null>(null);
+  const { theme } = useTheme();
   const propsRef = useRef(props);
   propsRef.current = props;
 
@@ -415,6 +418,7 @@ const Board = forwardRef<BoardHandle, Props>(function Board(props, ref) {
         canvas.requestRenderAll();
       });
 
+      canvas.on("object:added", ({ target }) => adaptInk(target));
       canvas.on("path:created", ({ path }) => {
         const obj = path as BoardObject;
         decorate(obj);
@@ -634,6 +638,10 @@ const Board = forwardRef<BoardHandle, Props>(function Board(props, ref) {
     const c = canvasRef.current as unknown as { __decorateAll?: () => void } | null;
     c?.__decorateAll?.();
   }, [props.editable]);
+
+  useEffect(() => {
+    if (canvasRef.current) adaptAllInk(canvasRef.current, theme === "light");
+  }, [theme]);
 
   // Restyle the current selection when the style changes.
   const firstStyle = useRef(true);

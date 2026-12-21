@@ -14,11 +14,15 @@ import {
   Square,
   Trash2,
   Loader2,
+  PhoneOff,
+  Volume2,
+  VolumeX,
 } from "lucide-react";
 import { canEdit, colorFor, type ChatMessage, type PresenceUser, type Role, type ServerMessage } from "@repo/common";
 import { api, ApiError } from "~/lib/api";
 import { RoomSocket, type ConnectionState } from "~/lib/roomSocket";
 import { useCall } from "~/lib/useCall";
+import { sounds, soundsEnabled, setSoundsEnabled } from "~/lib/sounds";
 import Board, { type BoardHandle, type BoardStyle, type Tool } from "./Board";
 import Toolbar from "./Toolbar";
 import StylePanel from "./StylePanel";
@@ -61,7 +65,7 @@ export default function RoomView({ roomId }: { roomId: string }) {
   const [recording, setRecording] = useState<{ id: string; startedAt: number } | null>(null);
 
   const [tool, setTool] = useState<Tool>("select");
-  const [style, setStyle] = useState<BoardStyle>({ stroke: "#fafafa", fill: "", width: 4 });
+  const [style, setStyle] = useState<BoardStyle>({ stroke: "#18181b", fill: "", width: 4 });
   const { theme } = useTheme();
   // The default ink follows the theme so it stays visible on the board; a picked colour is kept.
   useEffect(() => {
@@ -143,7 +147,10 @@ export default function RoomView({ roomId }: { roomId: string }) {
             next.delete(msg.message.userId);
             return next;
           });
-          if (!chatOpenRef.current && msg.message.userId !== meRef.current?.userId) setUnread((u) => u + 1);
+          if (msg.message.userId !== meRef.current?.userId) {
+            sounds.message();
+            if (!chatOpenRef.current) setUnread((u) => u + 1);
+          }
           break;
         case "chat:typing":
           setTyping((prev) => new Map(prev).set(msg.userId, { name: msg.username, until: Date.now() + 3000 }));
@@ -208,7 +215,15 @@ export default function RoomView({ roomId }: { roomId: string }) {
   const everyone = useMemo(() => (me ? [me, ...presence.values()] : [...presence.values()]), [me, presence]);
   const onlineUserIds = useMemo(() => new Set(everyone.map((p) => p.userId)), [everyone]);
 
-  const sendChat = useCallback((content: string) => socket?.send({ type: "chat:send", roomId, content }), [socket, roomId]);
+  const sendChat = useCallback(
+    (content: string) => {
+      socket?.send({ type: "chat:send", roomId, content });
+      sounds.sent();
+    },
+    [socket, roomId],
+  );
+  const [soundOn, setSoundOn] = useState(true);
+  useEffect(() => setSoundOn(soundsEnabled()), []);
   const sendTyping = useCallback(() => socket?.send({ type: "chat:typing", roomId }), [socket, roomId]);
   const loadOlder = useCallback(async () => {
     const oldest = messages[0];
@@ -380,6 +395,15 @@ export default function RoomView({ roomId }: { roomId: string }) {
                     >
                       <Download className="h-4 w-4" /> Export as PNG
                     </button>
+                    <button
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-white/10"
+                      onClick={() => {
+                        setSoundsEnabled(!soundOn);
+                        setSoundOn(!soundOn);
+                      }}
+                    >
+                      {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />} Sounds {soundOn ? "on" : "off"}
+                    </button>
                     {isOwner && (
                       <button
                         className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-red-300 hover:bg-red-500/10"
@@ -415,6 +439,40 @@ export default function RoomView({ roomId }: { roomId: string }) {
           />
         </div>
       </div>
+
+      <AnimatePresence>
+        {call.incoming && !call.inCall && (
+          <motion.div
+            key="incoming-call"
+            initial={{ opacity: 0, y: -12, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.96 }}
+            role="alert"
+            className={`${glass} fixed left-1/2 top-20 z-40 flex -translate-x-1/2 items-center gap-3 py-2 pl-3 pr-2 text-sm text-white`}
+          >
+            <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-green-500/20 text-green-400">
+              <span className="absolute inset-0 animate-ping rounded-full bg-green-500/20" />
+              <Phone className="h-4 w-4" />
+            </span>
+            <span>
+              <b>{call.incoming}</b> started a call
+            </span>
+            <button
+              className="flex h-8 items-center gap-1.5 rounded-xl bg-green-500 px-3 font-medium text-white hover:bg-green-400"
+              onClick={() => void call.join()}
+            >
+              <Phone className="h-3.5 w-3.5" /> Join
+            </button>
+            <button
+              className="flex h-8 w-8 items-center justify-center rounded-xl text-white/60 hover:bg-white/10 hover:text-white"
+              onClick={call.dismissIncoming}
+              aria-label="Dismiss call"
+            >
+              <PhoneOff className="h-4 w-4" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
         {call.inCall && me && (

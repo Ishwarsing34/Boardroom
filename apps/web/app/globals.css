@@ -194,6 +194,7 @@ html.light {
 
 /* Restore the dark palette inside the landing page and on yellow surfaces (dark text on yellow). */
 html.light .theme-dark,
+html.light .theme-original,
 html.light [class*="bg-yellow-"],
 html.light [class*="from-yellow-"] {
   --color-white: oklch(1 0 0);
@@ -211,11 +212,44 @@ html.light [class*="from-yellow-"] {
   --color-zinc-950: oklch(0.141 0.005 285.823);
   --color-yellow-200: oklch(0.945 0.129 101.54);
   --color-yellow-300: oklch(0.905 0.182 98.111);
+  --color-gray-50: oklch(0.985 0.002 247.839);
+  --color-gray-100: oklch(0.967 0.003 264.542);
+  --color-gray-200: oklch(0.928 0.006 264.531);
+  --color-gray-300: oklch(0.872 0.01 258.338);
+  --color-gray-400: oklch(0.707 0.022 261.325);
+  --color-gray-500: oklch(0.551 0.027 264.364);
+  --color-gray-600: oklch(0.446 0.03 256.802);
+  --color-gray-700: oklch(0.373 0.034 259.733);
+  --color-gray-800: oklch(0.278 0.033 256.848);
+  --color-gray-900: oklch(0.21 0.034 264.665);
+  --color-gray-950: oklch(0.13 0.028 261.692);
 }
 html.light .theme-dark { color-scheme: dark; }
+/* .theme-original: a surface already designed light (the sign-in card) keeps its own colours. */
 /* Translucent yellow tints (bg-yellow-400/20) sit on light surfaces: keep the light-mode text colours there. */
 html.light [class*="bg-yellow-400/"],
 html.light [class*="bg-yellow-500/"] {
   --color-white: oklch(0.21 0.006 285.885);
   --color-yellow-300: oklch(0.554 0.135 66.442);
+}
+
+/* Pointing-hand cursor on everything clickable (Tailwind 4 no longer sets it on buttons). */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  input[type="color"],
+  input[type="file"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
 }

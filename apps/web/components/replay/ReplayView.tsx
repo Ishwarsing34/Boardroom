@@ -5,7 +5,8 @@ import { ArrowLeft, Loader2, Maximize, Pause, Play } from "lucide-react";
 import type { Canvas as FabricCanvas } from "fabric";
 import { api, ApiError, type RecordingFull } from "~/lib/api";
 import ThemeToggle from "~/components/theme/ThemeToggle";
-import { zoomToFit } from "~/lib/boardOps";
+import { useTheme } from "~/lib/useTheme";
+import { adaptAllInk, adaptInk, zoomToFit } from "~/lib/boardOps";
 import { SPEEDS, usePlayback } from "./usePlayback";
 
 const GLASS = "bg-zinc-900/80 backdrop-blur-xl border border-white/10 rounded-2xl";
@@ -80,6 +81,10 @@ function Player({ recording }: { recording: RecordingFull }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasElRef = useRef<HTMLCanvasElement>(null);
   const canvasRef = useRef<FabricCanvas | null>(null);
+  const { theme } = useTheme();
+  useEffect(() => {
+    if (canvasRef.current) adaptAllInk(canvasRef.current, theme === "light");
+  }, [theme]);
   const [canvasReady, setCanvasReady] = useState(false);
 
   const pb = usePlayback({
@@ -120,6 +125,7 @@ function Player({ recording }: { recording: RecordingFull }) {
         container.style.backgroundPosition = `${vt[4]}px ${vt[5]}px`;
       };
 
+      canvas.on("object:added", ({ target }) => adaptInk(target));
       canvas.on("mouse:wheel", (opt) => {
         const e = opt.e as WheelEvent;
         e.preventDefault();

@@ -6,14 +6,14 @@ const KEY = "cc-theme";
 const EVENT = "cc-theme-change";
 
 function read(): Theme {
-  return document.documentElement.classList.contains("light") ? "light" : "dark";
+  return document.documentElement.classList.contains("dark") ? "dark" : "light";
 }
 
 function subscribe(cb: () => void) {
   window.addEventListener(EVENT, cb);
   // Keep tabs in step.
   const onStorage = (e: StorageEvent) => {
-    if (e.key === KEY) apply(e.newValue === "light" ? "light" : "dark", false);
+    if (e.key === KEY) apply(e.newValue === "dark" ? "dark" : "light", false);
   };
   window.addEventListener("storage", onStorage);
   return () => {
@@ -37,7 +37,7 @@ function apply(theme: Theme, persist = true) {
 }
 
 export function useTheme() {
-  const theme = useSyncExternalStore(subscribe, read, () => "dark" as Theme);
+  const theme = useSyncExternalStore(subscribe, read, () => "light" as Theme);
   const toggle = useCallback(() => apply(read() === "light" ? "dark" : "light"), []);
   return { theme, setTheme: apply, toggle };
 }

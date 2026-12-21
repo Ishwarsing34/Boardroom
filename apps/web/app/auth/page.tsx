@@ -154,7 +154,7 @@ function AuthForm() {
 
       <ThemeToggle className="fixed right-4 top-4 z-20" />
       <motion.div variants={containerVariants} initial="hidden" animate="visible" className="w-full max-w-md relative z-10">
-        <Card className="bg-white/95 backdrop-blur-xl border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/20 relative overflow-hidden">
+        <Card className="theme-original bg-white/95 backdrop-blur-xl border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/20 relative overflow-hidden">
           {!reduce && (
             <motion.div
               className="absolute inset-0 bg-gradient-to-r from-yellow-400/20 via-transparent to-yellow-400/20 pointer-events-none"

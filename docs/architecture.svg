@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 780" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#495057"/></marker></defs>
+<rect width="1520" height="780" fill="#ffffff"/>
+<rect x="796" y="96" width="328" height="494" rx="14" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="40" y="300" width="220" height="120" rx="14" fill="#f1f3f5" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="400" y="120" width="280" height="130" rx="14" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="820" y="120" width="280" height="130" rx="14" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="820" y="430" width="280" height="130" rx="14" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1240" y="120" width="240" height="110" rx="14" fill="#e5dbff" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="1240" y="440" width="240" height="110" rx="14" fill="#ffe3e3" stroke="#1e1e1e" stroke-width="2"/>
+<rect x="400" y="660" width="700" height="80" rx="14" fill="#fff3bf" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="264" y1="330" x2="396" y2="200" stroke="#495057" stroke-width="2" marker-end="url(#a)"/>
+<line x1="684" y1="185" x2="816" y2="185" stroke="#495057" stroke-width="2" marker-end="url(#a)"/>
+<line x1="264" y1="390" x2="816" y2="495" stroke="#495057" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<line x1="1104" y1="175" x2="1236" y2="175" stroke="#495057" stroke-width="2" marker-end="url(#a)"/>
+<line x1="900" y1="426" x2="1250" y2="234" stroke="#495057" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1090" y1="254" x2="1440" y2="436" stroke="#495057" stroke-width="2" marker-end="url(#a)"/>
+<line x1="1104" y1="500" x2="1236" y2="495" stroke="#495057" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="806" y="573.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">Render · one web service (apps/ws/src/combined.ts)</text>
+<text x="150.0" y="340.5" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">Browser</text>
+<text x="150.0" y="360.0" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">React 19 + Fabric.js canvas</text>
+<text x="150.0" y="379.5" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">WebRTC calls (mesh)</text>
+<text x="540.0" y="155.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">Vercel · apps/web</text>
+<text x="540.0" y="175.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">Next.js 15 UI</text>
+<text x="540.0" y="194.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">rewrites /api/* → Render</text>
+<text x="540.0" y="214.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">(session cookie stays first-party)</text>
+<text x="960.0" y="155.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">apps/http · Express API</text>
+<text x="960.0" y="175.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">auth, rooms,</text>
+<text x="960.0" y="194.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">roles, chat history, recordings</text>
+<text x="960.0" y="214.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">issues single-use WS tickets</text>
+<text x="960.0" y="465.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">apps/ws · WebSocket server</text>
+<text x="960.0" y="485.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">board sync,</text>
+<text x="960.0" y="504.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">cursors, presence, chat,</text>
+<text x="960.0" y="524.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">call signalling, recording</text>
+<text x="1360.0" y="155.5" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">Neon · Postgres</text>
+<text x="1360.0" y="175.0" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">users, rooms, members,</text>
+<text x="1360.0" y="194.5" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">board elements, chat, recordings</text>
+<text x="1360.0" y="475.5" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">Upstash · Redis</text>
+<text x="1360.0" y="495.0" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">pub/sub fan-out between</text>
+<text x="1360.0" y="514.5" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">WS instances + WS tickets</text>
+<text x="750.0" y="690.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">packages/common (shared by web, http, ws)</text>
+<text x="750.0" y="709.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">zod message schemas · limits · roles · board element sanitizer</text>
+<text x="250" y="228.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">HTTPS: pages + /api/*</text>
+<text x="690" y="158.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">/api/* rewrite</text>
+<text x="420" y="468.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">WSS ?ticket=… (one-time)</text>
+<text x="420" y="484.9" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">board ops, cursors, chat, signalling</text>
+<text x="1130" y="153.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">Prisma</text>
+<text x="930" y="298.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">Prisma (persist board,</text>
+<text x="930" y="314.9" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">chat, recordings)</text>
+<text x="1310" y="343.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">store one-time ticket</text>
+<text x="1110" y="518.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">pub/sub cc:room:&lt;id&gt;</text>
+<text x="40" y="463.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">Calls: audio/video flows</text>
+<text x="40" y="479.9" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">peer-to-peer between browsers;</text>
+<text x="40" y="496.8" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">only signalling goes via WS</text>
+<text x="400" y="68.0" font-size="28" fill="#1e1e1e" text-anchor="start" dominant-baseline="middle" font-weight="700">Boardroom — architecture</text>
+</svg>
