@@ -232,3 +232,24 @@ html.light [class*="bg-yellow-500/"] {
   --color-white: oklch(0.21 0.006 285.885);
   --color-yellow-300: oklch(0.554 0.135 66.442);
 }
+
+/* Pointing-hand cursor on everything clickable (Tailwind 4 no longer sets it on buttons). */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a[href],
+  summary,
+  select,
+  label[for],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  input[type="color"],
+  input[type="file"] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}

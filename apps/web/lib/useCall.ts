@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { sounds, startRing, stopRing } from "./sounds";
 import type { RtcPeerState, RtcSignal, ServerMessage } from "@repo/common";
 import type { RoomSocket } from "./roomSocket";
 
@@ -41,6 +42,10 @@ export function useCall(socket: RoomSocket | null, roomId: string, onError?: (ms
   const [video, setVideo] = useState(true);
   const [screen, setScreen] = useState(false);
   const [peers, setPeers] = useState<Map<string, RemotePeer>>(new Map());
+  /** Who started a call we are not in yet; drives the ringtone and the "is calling" banner. */
+  const [incoming, setIncoming] = useState<string | null>(null);
+  /** Everyone in this room's call, tracked even while we are not in it. */
+  const inRoomCall = useRef(new Map<string, string>());
 
   const conns = useRef(new Map<string, PeerConn>());
   const local = useRef<MediaStream | null>(null);
@@ -222,13 +227,24 @@ export function useCall(socket: RoomSocket | null, roomId: string, onError?: (ms
     setJoining(false);
     socket.send({ type: "rtc:join", roomId });
     sendState();
+    stopRing();
+    setIncoming(null);
+    sounds.callJoin();
   }, [socket, roomId, joining, sendState]);
 
   const leave = useCallback(() => {
     if (!inCallRef.current) return;
     socket?.send({ type: "rtc:leave", roomId });
     cleanup();
+    sounds.callEnd();
   }, [socket, roomId, cleanup]);
+
+  const dismissIncoming = useCallback(() => {
+    stopRing();
+    setIncoming(null);
+  }, []);
+
+  useEffect(() => () => stopRing(), []);
 
   const toggleAudio = useCallback(() => {
     const track = local.current?.getAudioTracks()[0];
@@ -288,13 +304,30 @@ export function useCall(socket: RoomSocket | null, roomId: string, onError?: (ms
     return socket.on((msg: ServerMessage) => {
       switch (msg.type) {
         case "rtc:peers":
+          for (const p of msg.peers) inRoomCall.current.set(p.connId, p.username);
           msg.peers.forEach((p) => void callPeer(p).catch((e) => console.error("call failed", e)));
           break;
-        case "rtc:peer-joined":
-          if (inCallRef.current) updatePeer(msg.peer.connId, { ...msg.peer, stream: null, connection: "new" });
+        case "rtc:peer-joined": {
+          const callWasEmpty = inRoomCall.current.size === 0;
+          inRoomCall.current.set(msg.peer.connId, msg.peer.username);
+          if (inCallRef.current) {
+            updatePeer(msg.peer.connId, { ...msg.peer, stream: null, connection: "new" });
+            sounds.peerJoin();
+          } else if (callWasEmpty) {
+            // Someone started a call in this room: ring.
+            setIncoming(msg.peer.username);
+            startRing();
+          }
           break;
+        }
         case "rtc:peer-left":
+          inRoomCall.current.delete(msg.connId);
+          if (inCallRef.current) sounds.peerLeave();
           removePeer(msg.connId);
+          if (inRoomCall.current.size === 0) {
+            stopRing();
+            setIncoming(null);
+          }
           break;
         case "rtc:signal":
           void handleSignal(msg.from, msg.signal);
@@ -319,5 +352,5 @@ export function useCall(socket: RoomSocket | null, roomId: string, onError?: (ms
   // Leave cleanly when the page goes away.
   useEffect(() => () => cleanup(), [cleanup]);
 
-  return { inCall, joining, localStream, audio, video, screen, peers, join, leave, toggleAudio, toggleVideo, toggleScreen };
+  return { inCall, joining, localStream, audio, video, screen, peers, incoming, dismissIncoming, join, leave, toggleAudio, toggleVideo, toggleScreen };
 }
