@@ -1,5 +1,6 @@
 "use client";
 import BrandMark from "~/components/brand/BrandMark";
+import ThemeToggle from "~/components/theme/ThemeToggle";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
@@ -36,7 +37,7 @@ function Nav() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 border-b ${
-        scrolled ? "border-white/10 bg-[#070708]/70 backdrop-blur-xl" : "border-transparent"
+        scrolled ? "border-white/10 bg-[var(--land-bg)]/70 backdrop-blur-xl" : "border-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-[1400px] items-center justify-between px-5 py-4 md:px-10">
@@ -53,6 +54,7 @@ function Nav() {
           ))}
         </div>
         <div className="flex items-center gap-2 text-sm">
+          <ThemeToggle className="rounded-full" />
           <Link href="/auth" className="hidden rounded-full px-4 py-2 text-white/80 transition-colors hover:text-white sm:block">
             Sign in
           </Link>
@@ -78,8 +80,8 @@ function Hero() {
     <section className="relative h-[100svh] min-h-[640px] w-full overflow-hidden" aria-label="Introduction">
       <HeroScene className="absolute inset-0" />
       {/* Legibility gradient over the 3D scene. */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070708] via-[#070708]/30 to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-[#070708]/80 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--land-bg)] via-[var(--land-bg)]/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-2/3 bg-gradient-to-r from-[var(--land-bg)]/80 to-transparent" />
 
       <motion.div style={{ y: textY, opacity: textOpacity }} className="relative z-10 mx-auto flex h-full max-w-[1400px] flex-col justify-end px-5 pb-14 md:px-10 md:pb-20">
         <motion.div
@@ -146,7 +148,7 @@ function Hero() {
 function Ticker() {
   const items = ["Live cursors", "Owner-controlled access", "Chat that remembers", "Face-to-face video", "Screen share", "Session replay", "Export to PNG", "Infinite canvas"];
   return (
-    <div className="border-y border-white/10 bg-[#070708] py-5">
+    <div className="border-y border-white/10 bg-[var(--land-bg)] py-5">
       <Marquee speed={40}>
         {items.map((t) => (
           <span key={t} className="flex items-center gap-8 pr-8 text-sm uppercase tracking-[0.2em] text-white/50">
@@ -162,7 +164,7 @@ function Ticker() {
 export default function LandingPage() {
   useShery();
   return (
-    <main className="dark theme-dark relative bg-[#070708] text-zinc-50">
+    <main className="relative bg-[var(--land-bg)] text-zinc-50">
       <SmoothScroll />
       <Nav />
       <Hero />
