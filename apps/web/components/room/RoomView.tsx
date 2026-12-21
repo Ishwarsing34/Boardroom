@@ -61,7 +61,7 @@ export default function RoomView({ roomId }: { roomId: string }) {
   const [recording, setRecording] = useState<{ id: string; startedAt: number } | null>(null);
 
   const [tool, setTool] = useState<Tool>("select");
-  const [style, setStyle] = useState<BoardStyle>({ stroke: "#fafafa", fill: "", width: 4 });
+  const [style, setStyle] = useState<BoardStyle>({ stroke: "#18181b", fill: "", width: 4 });
   const { theme } = useTheme();
   // The default ink follows the theme so it stays visible on the board; a picked colour is kept.
   useEffect(() => {

@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     "A real-time collaborative whiteboard with live cursors, chat, video calls and replayable sessions.",
 };
 
-export const viewport: Viewport = { themeColor: "#070708" };
+export const viewport: Viewport = { themeColor: "#f4f4f5" };
 
-// Runs before paint so a saved light theme never flashes dark.
-const themeScript = `try{if(localStorage.getItem("cc-theme")==="light"){var d=document.documentElement;d.classList.remove("dark");d.classList.add("light")}}catch(e){}`;
+// Light is the default. Runs before paint so a saved dark theme never flashes light.
+const themeScript = `try{if(localStorage.getItem("cc-theme")==="dark"){var d=document.documentElement;d.classList.remove("light");d.classList.add("dark")}}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" className="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
