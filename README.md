@@ -1,4 +1,6 @@
-# Boardroom
+<p align="center"><img src="apps/web/public/logo.svg" width="96" alt="Boardroom logo"></p>
+
+<h1 align="center">Boardroom</h1>
 
 A real-time collaborative whiteboard. Create a board, share the link, and draw together with live cursors, chat in the room, jump on a video call with screen share, and replay any recorded session stroke by stroke.
 
