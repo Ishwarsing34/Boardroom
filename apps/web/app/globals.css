@@ -139,3 +139,75 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   .mousefollower { display: none !important; }
 }
+
+/* ---- Light mode ----
+   The app's surfaces are written with dark-first utilities (text-white/60, bg-white/5, bg-zinc-950 …).
+   Tailwind 4 utilities read their colour from --color-* variables, so light mode swaps those
+   variables instead of rewriting every class: white <-> ink, black -> paper, zinc/gray scale inverted.
+   The landing page (.theme-dark) and yellow accent surfaces keep the dark palette. */
+:root {
+  --board-bg: #09090b;
+  --board-dot: rgba(255, 255, 255, 0.09);
+}
+
+html.light {
+  color-scheme: light;
+  --board-bg: #fafaf9;
+  --board-dot: rgba(9, 9, 11, 0.14);
+  --app-bg: #f4f4f5;
+  --color-white: oklch(0.21 0.006 285.885);
+  --color-black: oklch(1 0 0);
+  --color-zinc-50: oklch(0.21 0.006 285.885);
+  --color-zinc-100: oklch(0.274 0.006 286.033);
+  --color-zinc-200: oklch(0.37 0.013 285.805);
+  --color-zinc-300: oklch(0.442 0.017 285.786);
+  --color-zinc-400: oklch(0.52 0.016 285.938);
+  --color-zinc-500: oklch(0.6 0.016 285.938);
+  --color-zinc-600: oklch(0.705 0.015 286.067);
+  --color-zinc-700: oklch(0.871 0.006 286.286);
+  --color-zinc-800: oklch(0.92 0.004 286.32);
+  --color-zinc-900: oklch(0.967 0.001 286.375);
+  --color-zinc-950: oklch(0.985 0 0);
+  --color-gray-50: oklch(0.21 0.034 264.665);
+  --color-gray-100: oklch(0.278 0.033 256.848);
+  --color-gray-200: oklch(0.373 0.034 259.733);
+  --color-gray-300: oklch(0.446 0.03 256.802);
+  --color-gray-400: oklch(0.52 0.027 264.364);
+  --color-gray-500: oklch(0.6 0.022 264.436);
+  --color-gray-600: oklch(0.707 0.022 261.325);
+  --color-gray-700: oklch(0.872 0.01 258.338);
+  --color-gray-800: oklch(0.928 0.006 264.531);
+  --color-gray-900: oklch(0.967 0.003 264.542);
+  --color-gray-950: oklch(0.985 0.002 247.839);
+  /* Yellow text on a light surface needs more contrast. */
+  --color-yellow-200: oklch(0.554 0.135 66.442);
+  --color-yellow-300: oklch(0.554 0.135 66.442);
+}
+
+/* Restore the dark palette inside the landing page and on yellow surfaces (dark text on yellow). */
+html.light .theme-dark,
+html.light [class*="bg-yellow-"],
+html.light [class*="from-yellow-"] {
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0 0 0);
+  --color-zinc-50: oklch(0.985 0 0);
+  --color-zinc-100: oklch(0.967 0.001 286.375);
+  --color-zinc-200: oklch(0.92 0.004 286.32);
+  --color-zinc-300: oklch(0.871 0.006 286.286);
+  --color-zinc-400: oklch(0.705 0.015 286.067);
+  --color-zinc-500: oklch(0.552 0.016 285.938);
+  --color-zinc-600: oklch(0.442 0.017 285.786);
+  --color-zinc-700: oklch(0.37 0.013 285.805);
+  --color-zinc-800: oklch(0.274 0.006 286.033);
+  --color-zinc-900: oklch(0.21 0.006 285.885);
+  --color-zinc-950: oklch(0.141 0.005 285.823);
+  --color-yellow-200: oklch(0.945 0.129 101.54);
+  --color-yellow-300: oklch(0.905 0.182 98.111);
+}
+html.light .theme-dark { color-scheme: dark; }
+/* Translucent yellow tints (bg-yellow-400/20) sit on light surfaces: keep the light-mode text colours there. */
+html.light [class*="bg-yellow-400/"],
+html.light [class*="bg-yellow-500/"] {
+  --color-white: oklch(0.21 0.006 285.885);
+  --color-yellow-300: oklch(0.554 0.135 66.442);
+}

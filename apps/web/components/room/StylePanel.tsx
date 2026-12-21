@@ -10,7 +10,7 @@ export interface StylePanelProps {
   onChange: (s: BoardStyle) => void;
 }
 
-const COLORS = ["#fafafa", "#facc15", "#f97316", "#ef4444", "#ec4899", "#a855f7", "#3b82f6", "#22c55e"];
+const COLORS = ["#fafafa", "#18181b", "#facc15", "#f97316", "#ef4444", "#ec4899", "#a855f7", "#3b82f6", "#22c55e"];
 const FILLS = COLORS.map((c) => `${c}4d`);
 const WIDTHS: { value: number; label: string }[] = [
   { value: 2, label: "Thin" },

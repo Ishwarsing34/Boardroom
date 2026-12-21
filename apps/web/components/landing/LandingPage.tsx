@@ -165,7 +165,7 @@ function Ticker() {
 export default function LandingPage() {
   useShery();
   return (
-    <main className="relative bg-[#070708] text-zinc-50">
+    <main className="dark theme-dark relative bg-[#070708] text-zinc-50">
       <SmoothScroll />
       <Nav />
       <Hero />

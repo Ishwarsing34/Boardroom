@@ -37,6 +37,7 @@ import {
 } from "@/components/ui/dialog";
 import { api, ApiError, parseRoomInput, type RoomSummary, type RecordingSummary } from "../lib/api";
 import { useUser, logout } from "../lib/useUser";
+import ThemeToggle from "~/components/theme/ThemeToggle";
 
 /* ----------------------------- helpers ----------------------------- */
 
@@ -568,6 +569,7 @@ export default function Dashboard() {
                 </div>
               )
             )}
+            <ThemeToggle />
             <Button
               variant="ghost"
               size="sm"

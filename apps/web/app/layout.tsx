@@ -19,10 +19,16 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#070708" };
 
+// Runs before paint so a saved light theme never flashes dark.
+const themeScript = `try{if(localStorage.getItem("cc-theme")==="light"){var d=document.documentElement;d.classList.remove("dark");d.classList.add("light")}}catch(e){}`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} bg-[#070708] font-sans text-zinc-50 antialiased`}>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className={`${geistSans.variable} ${geistMono.variable} bg-[var(--app-bg,#070708)] font-sans text-zinc-50 antialiased`}>
         {children}
       </body>
     </html>

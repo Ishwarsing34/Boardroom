@@ -1,4 +1,5 @@
 "use client";
+import { boardBackground } from "~/lib/useTheme";
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import type { Canvas as FabricCanvas, FabricObject, TPointerEventInfo, TPointerEvent } from "fabric";
 import type { BoardElement, ServerMessage } from "@repo/common";
@@ -8,7 +9,6 @@ import {
   applyDelete,
   applyUpsert,
   arrowPath,
-  BOARD_BG,
   findById,
   idOf,
   loadElements,
@@ -512,7 +512,7 @@ const Board = forwardRef<BoardHandle, Props>(function Board(props, ref) {
         },
         exportPng() {
           const prev = canvas.backgroundColor;
-          canvas.backgroundColor = BOARD_BG;
+          canvas.backgroundColor = boardBackground();
           canvas.discardActiveObject();
           const vt = [...canvas.viewportTransform] as typeof canvas.viewportTransform;
           zoomToFit(canvas, 40);
@@ -665,8 +665,8 @@ const Board = forwardRef<BoardHandle, Props>(function Board(props, ref) {
       ref={containerRef}
       className="absolute inset-0 overflow-hidden"
       style={{
-        backgroundColor: BOARD_BG,
-        backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.09) 1px, transparent 1.2px)",
+        backgroundColor: "var(--board-bg)",
+        backgroundImage: "radial-gradient(circle, var(--board-dot) 1px, transparent 1.2px)",
         backgroundSize: "24px 24px",
         touchAction: "none",
       }}

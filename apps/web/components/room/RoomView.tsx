@@ -23,6 +23,8 @@ import Board, { type BoardHandle, type BoardStyle, type Tool } from "./Board";
 import Toolbar from "./Toolbar";
 import StylePanel from "./StylePanel";
 import ZoomControls from "./ZoomControls";
+import ThemeToggle from "~/components/theme/ThemeToggle";
+import { useTheme } from "~/lib/useTheme";
 import PresenceAvatars from "./PresenceAvatars";
 import Cursors from "./Cursors";
 import ChatPanel from "./ChatPanel";
@@ -60,6 +62,12 @@ export default function RoomView({ roomId }: { roomId: string }) {
 
   const [tool, setTool] = useState<Tool>("select");
   const [style, setStyle] = useState<BoardStyle>({ stroke: "#fafafa", fill: "", width: 4 });
+  const { theme } = useTheme();
+  // The default ink follows the theme so it stays visible on the board; a picked colour is kept.
+  useEffect(() => {
+    const ink = theme === "light" ? "#18181b" : "#fafafa";
+    setStyle((s) => (s.stroke === "#fafafa" || s.stroke === "#18181b" ? { ...s, stroke: ink } : s));
+  }, [theme]);
   const [history, setHistory] = useState({ canUndo: false, canRedo: false });
   const [viewport, setViewport] = useState<number[]>([1, 0, 0, 1, 0, 0]);
   const [chatOpen, setChatOpen] = useState(false);
@@ -292,6 +300,9 @@ export default function RoomView({ roomId }: { roomId: string }) {
             </div>
           )}
           <div className={`${glass} flex items-center gap-0.5 p-1.5`}>
+            <Tooltip label="Toggle light / dark">
+              <ThemeToggle />
+            </Tooltip>
             {recording ? (
               <Tooltip label={isOwner ? "Stop recording" : "This board is being recorded"}>
                 <button

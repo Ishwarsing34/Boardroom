@@ -4,7 +4,8 @@ import Link from "next/link";
 import { ArrowLeft, Loader2, Maximize, Pause, Play } from "lucide-react";
 import type { Canvas as FabricCanvas } from "fabric";
 import { api, ApiError, type RecordingFull } from "~/lib/api";
-import { BOARD_BG, zoomToFit } from "~/lib/boardOps";
+import ThemeToggle from "~/components/theme/ThemeToggle";
+import { zoomToFit } from "~/lib/boardOps";
 import { SPEEDS, usePlayback } from "./usePlayback";
 
 const GLASS = "bg-zinc-900/80 backdrop-blur-xl border border-white/10 rounded-2xl";
@@ -224,8 +225,8 @@ function Player({ recording }: { recording: RecordingFull }) {
         ref={containerRef}
         className="absolute inset-0 overflow-hidden"
         style={{
-          backgroundColor: BOARD_BG,
-          backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.09) 1px, transparent 1.2px)",
+          backgroundColor: "var(--board-bg)",
+          backgroundImage: "radial-gradient(circle, var(--board-dot) 1px, transparent 1.2px)",
           backgroundSize: "24px 24px",
           touchAction: "none",
         }}
@@ -246,6 +247,7 @@ function Player({ recording }: { recording: RecordingFull }) {
           <p className="max-w-[60vw] truncate text-sm font-medium text-white">{recording.name || "Recording"}</p>
           {subtitle && <p className="max-w-[60vw] truncate text-xs text-zinc-400">{subtitle}</p>}
         </div>
+        <ThemeToggle className="h-8 w-8 rounded-lg" />
       </div>
 
       {recording.events.length === 0 && (
