@@ -4,12 +4,15 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Trail } from "@react-three/drei";
 import { EffectComposer, Bloom, Vignette, Noise } from "@react-three/postprocessing";
 import * as THREE from "three";
+import { useTheme } from "~/lib/useTheme";
 
 /* ------------------------------------------------------------------ */
 /* Self-drawing ink strokes                                           */
 /* ------------------------------------------------------------------ */
 
 const INK = ["#facc15", "#facc15", "#fde68a", "#fafafa", "#facc15", "#f59e0b"];
+/** Light mode: deeper ambers and dark ink, so strokes read on paper. */
+const INK_LIGHT = ["#eab308", "#ca8a04", "#f59e0b", "#18181b", "#eab308", "#d97706"];
 const COLLABORATORS = [
   { name: "Maya", color: "#f472b6" },
   { name: "Leo", color: "#60a5fa" },
@@ -86,11 +89,11 @@ function NameTag({ name, color }: { name: string; color: string }) {
   );
 }
 
-function Stroke({ index, collaborator, still }: { index: number; collaborator?: (typeof COLLABORATORS)[number]; still: boolean }) {
+function Stroke({ index, collaborator, still, ink }: { index: number; collaborator?: (typeof COLLABORATORS)[number]; still: boolean; ink: string[] }) {
   const mesh = useRef<THREE.Mesh>(null);
   const material = useRef<THREE.MeshBasicMaterial>(null);
   const head = useRef<THREE.Group>(null);
-  const color = collaborator?.color ?? INK[index % INK.length]!;
+  const color = collaborator?.color ?? ink[index % ink.length]!;
   const [stroke, setStroke] = useState(() => newStroke(0, color, still ? 0 : index * 0.45));
 
   useEffect(() => () => stroke.geometry.dispose(), [stroke]);
@@ -241,6 +244,8 @@ export default function HeroScene({ className = "" }: { className?: string }) {
   const [supported, setSupported] = useState(true);
   const [still, setStill] = useState(false);
   const [lowPower, setLowPower] = useState(false);
+  const light = useTheme().theme === "light";
+  const bg = light ? "#f6f5f1" : "#070708";
 
   useEffect(() => {
     setSupported(webglAvailable());
@@ -263,7 +268,7 @@ export default function HeroScene({ className = "" }: { className?: string }) {
     return (
       <div
         className={className}
-        style={{ background: "radial-gradient(60% 50% at 70% 40%, rgba(250,204,21,.18), transparent 70%), #070708" }}
+        style={{ background: "radial-gradient(60% 50% at 70% 40%, rgba(250,204,21,.18), transparent 70%), var(--land-bg)" }}
       />
     );
   }
@@ -278,18 +283,25 @@ export default function HeroScene({ className = "" }: { className?: string }) {
         camera={{ position: [0, 0, 9], fov: 50, near: 0.1, far: 60 }}
         gl={{ antialias: false, powerPreference: "high-performance", alpha: true }}
       >
-        <fog attach="fog" args={["#070708", 8, 26]} />
+        <fog key={bg} attach="fog" args={[bg, 8, 26]} />
         <CameraRig still={still} />
         <Dust count={lowPower ? 250 : 600} />
         {Array.from({ length: strokes }, (_, i) => (
-          <Stroke key={i} index={i} still={still} collaborator={i < COLLABORATORS.length ? COLLABORATORS[i] : undefined} />
+          <Stroke key={`${light}-${i}`} index={i} still={still} ink={light ? INK_LIGHT : INK} collaborator={i < COLLABORATORS.length ? COLLABORATORS[i] : undefined} />
         ))}
         {!still && <PointerInk />}
-        <EffectComposer multisampling={0}>
-          <Bloom mipmapBlur intensity={lowPower ? 0.9 : 1.4} luminanceThreshold={0.15} luminanceSmoothing={0.3} radius={0.75} />
-          <Noise opacity={0.035} />
-          <Vignette eskil={false} offset={0.25} darkness={0.85} />
-        </EffectComposer>
+        {light ? (
+          // Bloom and a dark vignette wash out or muddy a light page; keep only the grain.
+          <EffectComposer multisampling={0}>
+            <Noise opacity={0.03} />
+          </EffectComposer>
+        ) : (
+          <EffectComposer multisampling={0}>
+            <Bloom mipmapBlur intensity={lowPower ? 0.9 : 1.4} luminanceThreshold={0.15} luminanceSmoothing={0.3} radius={0.75} />
+            <Noise opacity={0.035} />
+            <Vignette eskil={false} offset={0.25} darkness={0.85} />
+          </EffectComposer>
+        )}
       </Canvas>
     </div>
   );

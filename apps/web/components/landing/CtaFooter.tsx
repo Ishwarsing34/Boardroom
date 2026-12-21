@@ -5,14 +5,14 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { MaskLines, Reveal } from "./primitives";
 
-const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070708]";
+const FOCUS = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--land-bg)]";
 
 export default function CtaFooter() {
   const reduce = useReducedMotion();
   const year = new Date().getFullYear();
   return (
     <>
-      <section className="relative overflow-hidden border-t border-white/10 bg-[#070708] py-28 md:py-40" aria-labelledby="cta-title">
+      <section className="relative overflow-hidden border-t border-white/10 bg-[var(--land-bg)] py-28 md:py-40" aria-labelledby="cta-title">
         <svg aria-hidden viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full" fill="none">
           <motion.path
             d="M-20 460 C180 320 260 560 440 420 S700 120 880 300 S1160 520 1420 180"
@@ -53,7 +53,7 @@ export default function CtaFooter() {
         </div>
       </section>
 
-      <footer className="relative overflow-hidden border-t border-white/10 bg-[#070708]">
+      <footer className="relative overflow-hidden border-t border-white/10 bg-[var(--land-bg)]">
         <div className="mx-auto max-w-[1400px] px-5 pt-16 md:px-10">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-6">
@@ -98,7 +98,7 @@ export default function CtaFooter() {
             <p>Built with Next.js, Three.js, Fabric.js &amp; WebRTC</p>
           </div>
         </div>
-        <div aria-hidden className="pointer-events-none -mb-[0.22em] select-none overflow-hidden text-center text-[clamp(4rem,17vw,16rem)] font-semibold leading-[0.85] tracking-[-0.05em] text-transparent" style={{ WebkitTextStroke: "1px rgba(255,255,255,.08)" }}>
+        <div aria-hidden className="pointer-events-none -mb-[0.22em] select-none overflow-hidden text-center text-[clamp(4rem,17vw,16rem)] font-semibold leading-[0.85] tracking-[-0.05em] text-transparent" style={{ WebkitTextStroke: "1px var(--land-outline)" }}>
           Boardroom
         </div>
       </footer>

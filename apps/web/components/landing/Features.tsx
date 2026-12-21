@@ -45,7 +45,7 @@ function CursorsArt() {
     { left: ["30%", "78%", "52%", "30%"], top: ["76%", "56%", "14%", "76%"], d: 20 },
   ];
   return (
-    <div className="relative flex-1 overflow-hidden rounded-2xl border border-white/10 bg-black/20" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,.09) 1px, transparent 1.2px)", backgroundSize: "24px 24px" }}>
+    <div className="relative flex-1 overflow-hidden rounded-2xl border border-white/10 bg-black/20" style={{ backgroundImage: "radial-gradient(circle, var(--board-dot) 1px, transparent 1.2px)", backgroundSize: "24px 24px" }}>
       <svg viewBox="0 0 400 240" className="absolute inset-0 h-full w-full" fill="none" strokeLinecap="round" preserveAspectRatio="xMidYMid slice">
         <path d="M40 160 C80 80 140 200 190 120 S280 60 340 130" stroke="#f472b6" strokeOpacity=".7" strokeWidth="3" />
         <rect x="210" y="150" width="130" height="60" rx="6" stroke="#60a5fa" strokeOpacity=".7" strokeWidth="3" />
@@ -171,7 +171,7 @@ function ReplayArt() {
 function ExportArt() {
   const reduce = useReducedMotion();
   return (
-    <div className="relative flex-1 overflow-hidden rounded-2xl border border-white/10 bg-black/20" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,.09) 1px, transparent 1.2px)", backgroundSize: "18px 18px" }}>
+    <div className="relative flex-1 overflow-hidden rounded-2xl border border-white/10 bg-black/20" style={{ backgroundImage: "radial-gradient(circle, var(--board-dot) 1px, transparent 1.2px)", backgroundSize: "18px 18px" }}>
       <motion.div
         className="absolute left-[10%] top-[18%] h-[58%] w-[34%] rounded-lg border-2 border-yellow-400 bg-yellow-400/10"
         animate={reduce ? undefined : { x: ["0%", "130%", "60%", "0%"], y: ["0%", "20%", "-10%", "0%"] }}
@@ -207,7 +207,7 @@ function CountUp({ to, prefix = "", suffix = "" }: { to: number; prefix?: string
 
 export default function Features() {
   return (
-    <section id="features" className="relative border-t border-white/10 bg-[#070708] py-28 md:py-40" aria-labelledby="features-title">
+    <section id="features" className="relative border-t border-white/10 bg-[var(--land-bg)] py-28 md:py-40" aria-labelledby="features-title">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-8">

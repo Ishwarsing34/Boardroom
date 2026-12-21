@@ -55,7 +55,7 @@ function AppMock({ mode, className = "" }: { mode: Mode; className?: string }) {
     "M452 172 L470 192 L488 168",
   ];
   return (
-    <div className={`relative overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0e] shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)] ${className}`} role="img" aria-label={`Boardroom app preview: ${mode === "all" ? "drawing, chat and replay" : mode}`}>
+    <div className={`relative overflow-hidden rounded-3xl border border-white/10 bg-[var(--land-panel)] shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)] ${className}`} role="img" aria-label={`Boardroom app preview: ${mode === "all" ? "drawing, chat and replay" : mode}`}>
       {/* faux toolbar */}
       <div className="relative z-30 flex h-12 items-center justify-between border-b border-white/10 bg-white/[0.02] px-4" aria-hidden>
         <div className="flex gap-1.5">
@@ -76,7 +76,7 @@ function AppMock({ mode, className = "" }: { mode: Mode; className?: string }) {
       {/* canvas */}
       <div
         className="absolute inset-x-0 bottom-0 top-12"
-        style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,.09) 1px, transparent 1.2px)", backgroundSize: "24px 24px" }}
+        style={{ backgroundImage: "radial-gradient(circle, var(--board-dot) 1px, transparent 1.2px)", backgroundSize: "24px 24px" }}
         aria-hidden
       >
         <svg viewBox="0 0 600 400" className="absolute inset-0 h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -108,7 +108,7 @@ function AppMock({ mode, className = "" }: { mode: Mode; className?: string }) {
 
         {/* chat panel */}
         {showTalk && (
-          <div className="st-panel absolute bottom-3 right-3 top-3 z-20 flex w-[44%] max-w-[260px] flex-col rounded-2xl border border-white/10 bg-[#101013]/95 p-3 backdrop-blur">
+          <div className="st-panel absolute bottom-3 right-3 top-3 z-20 flex w-[44%] max-w-[260px] flex-col rounded-2xl border border-white/10 bg-[var(--land-panel-2)]/95 p-3 backdrop-blur">
             <div className="mb-2 flex items-center justify-between text-[10px] uppercase tracking-[0.2em] text-white/50">
               <span>Room chat</span>
               <span className="flex items-center gap-1.5 text-white/60">
@@ -130,7 +130,7 @@ function AppMock({ mode, className = "" }: { mode: Mode; className?: string }) {
 
         {/* replay timeline */}
         {showReplay && (
-          <div className="st-timeline absolute inset-x-3 bottom-3 z-30 rounded-2xl border border-white/10 bg-[#101013]/95 px-4 pb-3 pt-2.5 backdrop-blur">
+          <div className="st-timeline absolute inset-x-3 bottom-3 z-30 rounded-2xl border border-white/10 bg-[var(--land-panel-2)]/95 px-4 pb-3 pt-2.5 backdrop-blur">
             <div className="mb-2 flex items-center justify-between">
               <span className="st-badge inline-flex items-center gap-1.5 rounded-full bg-red-500/15 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-red-400">
                 <span className="h-1.5 w-1.5 rounded-full bg-red-400" /> REC · REPLAY
@@ -238,7 +238,7 @@ export default function Story() {
   );
 
   return (
-    <section id="story" ref={ref} className="relative border-t border-white/10 bg-[#070708]" aria-labelledby="story-title">
+    <section id="story" ref={ref} className="relative border-t border-white/10 bg-[var(--land-bg)]" aria-labelledby="story-title">
       {pinned ? (
         <div className="mx-auto grid h-screen max-w-[1400px] grid-cols-12 items-center gap-10 px-10">
           <div className="col-span-5">

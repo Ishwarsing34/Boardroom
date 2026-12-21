@@ -144,10 +144,14 @@ html.lenis, html.lenis body { height: auto; }
    The app's surfaces are written with dark-first utilities (text-white/60, bg-white/5, bg-zinc-950 …).
    Tailwind 4 utilities read their colour from --color-* variables, so light mode swaps those
    variables instead of rewriting every class: white <-> ink, black -> paper, zinc/gray scale inverted.
-   The landing page (.theme-dark) and yellow accent surfaces keep the dark palette. */
+   Yellow accent surfaces keep the dark palette; wrap anything in .theme-dark to force dark. */
 :root {
   --board-bg: #09090b;
   --board-dot: rgba(255, 255, 255, 0.09);
+  --land-bg: #070708;
+  --land-panel: #0c0c0e;
+  --land-panel-2: #101013;
+  --land-outline: rgba(255, 255, 255, 0.08);
 }
 
 html.light {
@@ -155,6 +159,10 @@ html.light {
   --board-bg: #fafaf9;
   --board-dot: rgba(9, 9, 11, 0.14);
   --app-bg: #f4f4f5;
+  --land-bg: #f6f5f1;
+  --land-panel: #ffffff;
+  --land-panel-2: #fafafa;
+  --land-outline: rgba(9, 9, 11, 0.12);
   --color-white: oklch(0.21 0.006 285.885);
   --color-black: oklch(1 0 0);
   --color-zinc-50: oklch(0.21 0.006 285.885);
