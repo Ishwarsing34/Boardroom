@@ -46,6 +46,12 @@ Security model to preserve: every room action re-checks membership and role serv
 
 ## Deploy
 
-`docker-compose.prod.yml` + `docker/Dockerfile.*` (env from `.env.prod`, see `.env.prod.example`). Needs an HTTPS reverse proxy in front of web:3000 and ws:8080.
+Live: web on Vercel (root `apps/web`), API and WS as Docker web services on Render, Postgres on Neon (`DATABASE_URL` pooled + `DIRECT_URL` for migrations, wired via `directUrl` in the Prisma schema), Redis on Upstash. Pushing to `main` redeploys all three. Any new build-time env var for the web app must be added to `env` in `turbo.json`, or Turborepo strips it on Vercel. `WEB_ORIGIN` on both Render services must match the Vercel URL. Secrets live in the gitignored `.env.prod`; `.env.prod.example` is tracked, so never put real values there.
+
+Self-hosting alternative: `docker-compose.prod.yml` + `docker/Dockerfile.*`, behind an HTTPS reverse proxy for web:3000 and ws:8080.
+
+## Theming
+
+Light is the default; dark is opt-in (`cc-theme` in localStorage, applied before paint by an inline script in `app/layout.tsx`). Most UI is written with dark-first utilities (`text-white/60`, `bg-zinc-950`); light mode works by remapping Tailwind's `--color-white/black/zinc-*/gray-*` variables under `html.light` in `globals.css`, so new UI written the same way gets light mode for free. Board default ink (`#18181b` / `#fafafa`) is swapped at display time by `adaptInk` in `lib/boardOps.ts`.
 
 `UPGRADE_PLAN.md` records the audit and the completed upgrade phases.
