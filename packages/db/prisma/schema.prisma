@@ -4,7 +4,9 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url       = env("DATABASE_URL")
+  // Neon: migrations need the direct (non-pooled) connection. Locally both are the same URL.
+  directUrl = env("DIRECT_URL")
 }
 
 model User {
