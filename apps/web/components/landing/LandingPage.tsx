@@ -1,4 +1,5 @@
 "use client";
+import BrandMark from "~/components/brand/BrandMark";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
@@ -19,11 +20,7 @@ const HeroScene = dynamic(() => import("./HeroScene"), {
 function Logo() {
   return (
     <Link href="/" className="group flex items-center gap-2.5" aria-label="Boardroom home">
-      <span className="relative flex h-8 w-8 items-center justify-center overflow-hidden rounded-lg bg-yellow-400">
-        <svg viewBox="0 0 24 24" className="h-5 w-5 text-black transition-transform duration-500 group-hover:rotate-[-12deg]" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-          <path d="M4 18c3-1 4-6 7-7s3 4 6 3 3-5 3-5" />
-        </svg>
-      </span>
+      <BrandMark className="h-8 w-8 transition-transform duration-500 group-hover:rotate-[-8deg]" />
       <span className="text-[15px] font-semibold tracking-tight">Boardroom</span>
     </Link>
   );

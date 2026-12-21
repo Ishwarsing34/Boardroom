@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import BrandMark from "~/components/brand/BrandMark";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { MaskLines, Reveal } from "./primitives";
@@ -56,7 +57,7 @@ export default function CtaFooter() {
         <div className="mx-auto max-w-[1400px] px-5 pt-16 md:px-10">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-6">
-              <p className="text-xl font-semibold tracking-tight">Boardroom</p>
+              <p className="flex items-center gap-2.5 text-xl font-semibold tracking-tight"><BrandMark className="h-8 w-8" />Boardroom</p>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/55">A real-time whiteboard for drawing, talking and replaying ideas with your team.</p>
             </div>
             <nav aria-label="Product" className="md:col-span-3">

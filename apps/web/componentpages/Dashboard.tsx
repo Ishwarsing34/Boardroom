@@ -38,6 +38,7 @@ import {
 import { api, ApiError, parseRoomInput, type RoomSummary, type RecordingSummary } from "../lib/api";
 import { useUser, logout } from "../lib/useUser";
 import ThemeToggle from "~/components/theme/ThemeToggle";
+import BrandMark from "~/components/brand/BrandMark";
 
 /* ----------------------------- helpers ----------------------------- */
 
@@ -549,9 +550,7 @@ export default function Dashboard() {
       <header className="sticky top-0 z-30 border-b border-white/10 bg-black/60 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-yellow-400 to-yellow-600 shadow-lg shadow-yellow-500/20">
-              <Palette className="h-5 w-5 text-black" />
-            </div>
+            <BrandMark className="h-10 w-10 drop-shadow-[0_4px_12px_rgba(250,204,21,0.25)]" />
             <span className="bg-gradient-to-r from-white to-yellow-200 bg-clip-text text-xl font-bold text-transparent">
               Boardroom
             </span>

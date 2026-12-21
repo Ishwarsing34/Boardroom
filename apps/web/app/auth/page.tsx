@@ -1,6 +1,8 @@
 "use client";
 
 import type React from "react";
+import BrandMark from "~/components/brand/BrandMark";
+import ThemeToggle from "~/components/theme/ThemeToggle";
 import { Suspense, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion, type Variants } from "framer-motion";
 import { Input } from "@/components/ui/input";
@@ -150,6 +152,7 @@ function AuthForm() {
         </>
       )}
 
+      <ThemeToggle className="fixed right-4 top-4 z-20" />
       <motion.div variants={containerVariants} initial="hidden" animate="visible" className="w-full max-w-md relative z-10">
         <Card className="bg-white/95 backdrop-blur-xl border-2 border-yellow-400/30 shadow-2xl shadow-yellow-400/20 relative overflow-hidden">
           {!reduce && (
@@ -161,6 +164,9 @@ function AuthForm() {
           )}
 
           <CardHeader className="space-y-4 text-center relative z-10 bg-white/80 backdrop-blur-sm">
+            <motion.div variants={itemVariants} className="flex items-center justify-center gap-2 text-sm font-semibold text-gray-900">
+              <BrandMark className="h-9 w-9" title="Boardroom" />
+            </motion.div>
             <motion.div variants={itemVariants} className="flex items-center justify-center gap-2">
               <Sparkles className="w-6 h-6 text-yellow-500" />
               <CardTitle className="text-3xl font-bold bg-gradient-to-r from-gray-900 via-yellow-600 to-gray-900 bg-clip-text text-transparent">
