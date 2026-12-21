@@ -27,6 +27,7 @@ A real-time collaborative whiteboard. Create a board, share the link, and draw t
 - **Presence.** Named, coloured live cursors and avatars of who is in the room.
 - **Room chat.** Persistent history with paging, typing indicators and unread badges.
 - **Video calls.** WebRTC mesh calls (best for about 4–6 people) with mute, camera and screen share. Signalling runs over the existing WebSocket.
+- **Call and chat sounds.** When someone starts a call you are not in, the board rings like a phone and shows a "Maya started a call" banner with Join and dismiss. Joining plays a connect chime, hanging up plays a falling "call ended" tone, and soft blips mark people joining or leaving your call. Incoming chat messages pop and sent ones tick. The sounds are synthesised with the Web Audio API (no audio files) and can be turned off from the board's ⋯ menu.
 - **Session replay.** The owner records a session; the replay player has a timeline with event ticks, play/pause, speed control and keyboard seeking.
 - **Light and dark themes.** Light by default, with a toggle on every screen that is remembered per browser. Strokes in the default ink switch between near-black and near-white so a board stays readable in either theme.
 - **Landing page.** React Three Fiber hero with self-drawing ink strokes, a GSAP ScrollTrigger story, Lenis smooth scroll, Framer Motion reveals and Shery.js mouse follower and magnetic buttons. It respects reduced motion and falls back when WebGL is missing.
