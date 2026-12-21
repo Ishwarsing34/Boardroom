@@ -6,15 +6,19 @@ A real-time collaborative whiteboard. Create a board, share the link, and draw t
 
 <p align="center"><b><a href="https://boardroom-beta-lemon.vercel.app">Live demo → boardroom-beta-lemon.vercel.app</a></b></p>
 
-![Boardroom landing page](docs/screenshots/landing-light.png)
+![Two people on one board: live cursor, presence avatars, room chat and a recording in progress](docs/screenshots/app-room-collab.png)
 
-| Board (light) | Board (dark) |
+| Share & members | Session replay |
 |---|---|
-| ![Board in light mode](docs/screenshots/room-light.png) | ![Board in dark mode](docs/screenshots/room-dark.png) |
-| **Dashboard** | **Landing (dark)** |
-| ![Dashboard](docs/screenshots/dashboard-light.png) | ![Landing page in dark mode](docs/screenshots/landing-dark.png) |
+| ![Members dialog with roles and invite link](docs/screenshots/app-members.png) | ![Replay player with timeline](docs/screenshots/app-replay.png) |
+| **Dashboard** | **Sign up** |
+| ![Dashboard with boards and recordings](docs/screenshots/app-dashboard.png) | ![Sign-up page](docs/screenshots/app-signin.png) |
+| **Board, light theme** | **Board, dark theme** |
+| ![Board in light mode](docs/screenshots/room-light.png) | ![The same board in dark mode](docs/screenshots/room-dark.png) |
+| **Landing page** | **Landing page, dark** |
+| ![Landing page](docs/screenshots/landing-light.png) | ![Landing page in dark mode](docs/screenshots/landing-dark.png) |
 
-> The live demo runs on free hosting tiers, so the first request after a quiet spell can take up to a minute while the backend wakes up.
+> The live demo runs on free hosting tiers. The backend keeps itself awake, but if it was asleep (after a redeploy, for example) the first request can take up to a minute.
 
 ## Features
 
@@ -31,14 +35,14 @@ A real-time collaborative whiteboard. Create a board, share the link, and draw t
 
 ![Boardroom architecture](docs/architecture.svg)
 
-The editable source is [`docs/architecture.excalidraw`](docs/architecture.excalidraw): open it at [excalidraw.com](https://excalidraw.com) (menu → Open). The diagram shows the production setup; locally the same pieces run on ports 3005 (web), 3001 (API) and 8080 (WebSocket), with Postgres and Redis in Docker.
+The editable source is [`docs/architecture.excalidraw`](docs/architecture.excalidraw): open it at [excalidraw.com](https://excalidraw.com) (menu → Open). The diagram shows the production setup, where the API and the WebSocket server run in one process on one Render web service (`apps/ws/src/combined.ts`); locally the same pieces run on ports 3005 (web), 3001 (API) and 8080 (WebSocket), with Postgres and Redis in Docker.
 
 **How a request flows**
 
 1. **Pages and API calls go through Vercel.** The browser only talks to the Next.js app. Next rewrites every `/api/*` request to the Express API on Render, so the session cookie is set on the app's own domain (first-party, `httpOnly`, `SameSite=Lax`) and there is no CORS to configure.
 2. **The API owns accounts and rooms.** It signs people in, creates rooms, manages members and roles, serves chat history and recordings, and reads and writes Postgres (Neon) through Prisma.
 3. **Opening a board starts with a ticket.** The browser asks the API for a WebSocket ticket. The API stores it in Redis for 60 seconds and hands it back; the browser never sends its session token to the WebSocket server.
-4. **Live collaboration runs over one WebSocket.** The browser connects straight to the WebSocket server on Render with that ticket. The server claims it from Redis (so it works once), checks the user's role in the room, and from then on carries board edits, cursors, presence, chat, call signalling and recording events.
+4. **Live collaboration runs over one WebSocket.** The browser connects straight to the Render service with that ticket; the same process that serves the API accepts the WebSocket upgrade. The server claims it from Redis (so it works once), checks the user's role in the room, and from then on carries board edits, cursors, presence, chat, call signalling and recording events.
 5. **Redis lets the WebSocket server scale out.** Every room message is published on the Redis channel `cc:room:<id>`, and each WebSocket instance delivers it to its own connected users. With one instance this is a loop back to itself; with several behind a load balancer, users on different instances still see each other live.
 6. **Everything that should survive a refresh is in Postgres.** Board elements, chat messages and recordings are written by the WebSocket server; a late joiner gets the current board on join.
 7. **Calls are peer-to-peer.** Audio, video and screen share flow directly between browsers over WebRTC (a mesh, best for about 4–6 people). Only the signalling (offers, answers, ICE candidates) goes through the WebSocket. Strict networks may need a TURN relay.
@@ -129,13 +133,13 @@ pnpm --filter ws test:e2e
 | Piece | Host |
 |---|---|
 | `apps/web` | Vercel, root directory `apps/web` |
-| `apps/http` | Render web service, Docker, `docker/Dockerfile.http` |
-| `apps/ws` | Render web service, Docker, `docker/Dockerfile.ws` |
+| `apps/http` + `apps/ws` | One Render web service, Docker, `docker/Dockerfile.app` (runs `apps/ws/src/combined.ts`: the API and the WebSocket server on one port) |
 | Postgres | Neon (pooled URL in `DATABASE_URL`, direct URL in `DIRECT_URL` for migrations) |
 | Redis | Upstash (`rediss://` URL) |
 
-- **Vercel env (build time):** `API_INTERNAL_URL` = the API's Render URL, `NEXT_PUBLIC_WS_URL` = `wss://` + the WebSocket service's Render host. Both are declared in `turbo.json`, because Turborepo's strict env mode drops undeclared variables from the build.
-- **Render env (both services):** `DATABASE_URL`, `DIRECT_URL`, `REDIS_URL`, `JWT_SECRET` (identical in both), `WEB_ORIGIN` = the Vercel URL, `NODE_ENV=production`. The API also needs `TRUST_PROXY=2` (Vercel, then Render's proxy).
+- **Vercel env (build time):** `API_INTERNAL_URL` = the Render URL, `NEXT_PUBLIC_WS_URL` = `wss://` + the same Render host. Both are declared in `turbo.json`, because Turborepo's strict env mode drops undeclared variables from the build.
+- **Render env:** `DATABASE_URL`, `DIRECT_URL`, `REDIS_URL`, `JWT_SECRET`, `WEB_ORIGIN` = the Vercel URL, `NODE_ENV=production`, `TRUST_PROXY=2` (Vercel, then Render's proxy).
+- **No cold starts on the free plan:** one combined service fits the free plan's monthly hours when it never sleeps. While running it requests its own `RENDER_EXTERNAL_URL` every 10 minutes (set `KEEP_AWAKE=false` to turn this off), and `.github/workflows/keep-awake.yml` pings it every 10 minutes to wake it if it ever does sleep. Other free services in the same Render workspace share those hours.
 - **Migrations:** `pnpm db:deploy` with `DATABASE_URL` and `DIRECT_URL` pointing at Neon.
 
 ### Self-hosted with Docker Compose

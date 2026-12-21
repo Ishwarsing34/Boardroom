@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 780" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#495057"/></marker></defs>
 <rect width="1520" height="780" fill="#ffffff"/>
+<rect x="796" y="96" width="328" height="494" rx="14" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="2"/>
 <rect x="40" y="300" width="220" height="120" rx="14" fill="#f1f3f5" stroke="#1e1e1e" stroke-width="2"/>
 <rect x="400" y="120" width="280" height="130" rx="14" fill="#d0ebff" stroke="#1e1e1e" stroke-width="2"/>
 <rect x="820" y="120" width="280" height="130" rx="14" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="2"/>
@@ -15,19 +16,20 @@
 <line x1="900" y1="426" x2="1250" y2="234" stroke="#495057" stroke-width="2" marker-end="url(#a)"/>
 <line x1="1090" y1="254" x2="1440" y2="436" stroke="#495057" stroke-width="2" marker-end="url(#a)"/>
 <line x1="1104" y1="500" x2="1236" y2="495" stroke="#495057" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="806" y="573.0" font-size="13" fill="#495057" text-anchor="start" dominant-baseline="middle">Render · one web service (apps/ws/src/combined.ts)</text>
 <text x="150.0" y="340.5" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">Browser</text>
 <text x="150.0" y="360.0" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">React 19 + Fabric.js canvas</text>
 <text x="150.0" y="379.5" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">WebRTC calls (mesh)</text>
 <text x="540.0" y="155.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">Vercel · apps/web</text>
 <text x="540.0" y="175.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">Next.js 15 UI</text>
-<text x="540.0" y="194.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">rewrites /api/* → API</text>
+<text x="540.0" y="194.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">rewrites /api/* → Render</text>
 <text x="540.0" y="214.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">(session cookie stays first-party)</text>
-<text x="960.0" y="155.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">Render · apps/http</text>
-<text x="960.0" y="175.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">Express 5 API: auth, rooms,</text>
+<text x="960.0" y="155.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">apps/http · Express API</text>
+<text x="960.0" y="175.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">auth, rooms,</text>
 <text x="960.0" y="194.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">roles, chat history, recordings</text>
 <text x="960.0" y="214.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">issues single-use WS tickets</text>
-<text x="960.0" y="465.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">Render · apps/ws</text>
-<text x="960.0" y="485.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">WebSocket server: board sync,</text>
+<text x="960.0" y="465.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">apps/ws · WebSocket server</text>
+<text x="960.0" y="485.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">board sync,</text>
 <text x="960.0" y="504.75" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">cursors, presence, chat,</text>
 <text x="960.0" y="524.25" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle">call signalling, recording</text>
 <text x="1360.0" y="155.5" font-size="15" fill="#1e1e1e" text-anchor="middle" dominant-baseline="middle" font-weight="700">Neon · Postgres</text>

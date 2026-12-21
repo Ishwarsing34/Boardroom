@@ -46,7 +46,7 @@ Security model to preserve: every room action re-checks membership and role serv
 
 ## Deploy
 
-Live: web on Vercel (root `apps/web`), API and WS as Docker web services on Render, Postgres on Neon (`DATABASE_URL` pooled + `DIRECT_URL` for migrations, wired via `directUrl` in the Prisma schema), Redis on Upstash. Pushing to `main` redeploys all three. Any new build-time env var for the web app must be added to `env` in `turbo.json`, or Turborepo strips it on Vercel. `WEB_ORIGIN` on both Render services must match the Vercel URL. Secrets live in the gitignored `.env.prod`; `.env.prod.example` is tracked, so never put real values there.
+Live: web on Vercel (root `apps/web`); API and WS run in one process as a single Render web service (`docker/Dockerfile.app` → `apps/ws/src/combined.ts`, which passes non-upgrade HTTP to the Express app and self-pings to avoid free-tier sleep; `.github/workflows/keep-awake.yml` wakes it), Postgres on Neon (`DATABASE_URL` pooled + `DIRECT_URL` for migrations, wired via `directUrl` in the Prisma schema), Redis on Upstash. Pushing to `main` redeploys all three. Any new build-time env var for the web app must be added to `env` in `turbo.json`, or Turborepo strips it on Vercel. `WEB_ORIGIN` on the Render service must match the Vercel URL. Secrets live in the gitignored `.env.prod`; `.env.prod.example` is tracked, so never put real values there.
 
 Self-hosting alternative: `docker-compose.prod.yml` + `docker/Dockerfile.*`, behind an HTTPS reverse proxy for web:3000 and ws:8080.
 
