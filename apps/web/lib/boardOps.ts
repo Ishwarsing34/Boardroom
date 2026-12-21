@@ -7,6 +7,22 @@ export type BoardObject = FabricObject & { boardId?: string; zIndexValue?: numbe
 
 export const BOARD_BG = "#09090b";
 
+/* Default ink is near-black on the light board and near-white on the dark one. Strokes drawn in
+   either ink are shown in the viewer's ink, so a board drawn in one theme stays readable in the other. */
+const INKS = new Set(["#18181b", "#fafafa", "#09090b", "#000000", "#ffffff", "#000", "#fff"]);
+export const isLightTheme = () => typeof document !== "undefined" && !document.documentElement.classList.contains("dark");
+export function adaptInk(obj: FabricObject, light = isLightTheme()) {
+  const ink = light ? "#18181b" : "#fafafa";
+  for (const prop of ["stroke", "fill"] as const) {
+    const v = obj[prop];
+    if (typeof v === "string" && v !== ink && INKS.has(v.toLowerCase())) obj.set(prop, ink);
+  }
+}
+export function adaptAllInk(canvas: Canvas, light = isLightTheme()) {
+  for (const o of canvas.getObjects()) adaptInk(o, light);
+  canvas.requestRenderAll();
+}
+
 export function idOf(obj: FabricObject): string | undefined {
   return (obj as BoardObject).boardId;
 }
