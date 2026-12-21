@@ -1,4 +1,4 @@
-# CanvasCraft: audit and upgrade plan
+# Boardroom: audit and upgrade plan
 
 > **Status (21 Dec 2026): all phases done.** Every item below is implemented and committed locally (nothing pushed).
 > Checks: the e2e suite (59 checks) passes, type checks and lint are clean, and the production `next build` succeeds.

@@ -522,7 +522,7 @@ const Board = forwardRef<BoardHandle, Props>(function Board(props, ref) {
           canvas.requestRenderAll();
           const a = document.createElement("a");
           a.href = url;
-          a.download = `canvascraft-${new Date().toISOString().slice(0, 10)}.png`;
+          a.download = `boardroom-${new Date().toISOString().slice(0, 10)}.png`;
           a.click();
         },
         zoomBy(f) {

@@ -553,7 +553,7 @@ export default function Dashboard() {
               <Palette className="h-5 w-5 text-black" />
             </div>
             <span className="bg-gradient-to-r from-white to-yellow-200 bg-clip-text text-xl font-bold text-transparent">
-              CanvasCraft
+              Boardroom
             </span>
           </div>
           <div className="flex items-center gap-3">

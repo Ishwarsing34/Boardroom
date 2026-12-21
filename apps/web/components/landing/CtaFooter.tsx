@@ -56,7 +56,7 @@ export default function CtaFooter() {
         <div className="mx-auto max-w-[1400px] px-5 pt-16 md:px-10">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-6">
-              <p className="text-xl font-semibold tracking-tight">CanvasCraft</p>
+              <p className="text-xl font-semibold tracking-tight">Boardroom</p>
               <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/55">A real-time whiteboard for drawing, talking and replaying ideas with your team.</p>
             </div>
             <nav aria-label="Product" className="md:col-span-3">
@@ -93,12 +93,12 @@ export default function CtaFooter() {
           </div>
 
           <div className="mt-14 flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row sm:justify-between">
-            <p>© {year} CanvasCraft</p>
+            <p>© {year} Boardroom</p>
             <p>Built with Next.js, Three.js, Fabric.js &amp; WebRTC</p>
           </div>
         </div>
         <div aria-hidden className="pointer-events-none -mb-[0.22em] select-none overflow-hidden text-center text-[clamp(4rem,17vw,16rem)] font-semibold leading-[0.85] tracking-[-0.05em] text-transparent" style={{ WebkitTextStroke: "1px rgba(255,255,255,.08)" }}>
-          CanvasCraft
+          Boardroom
         </div>
       </footer>
     </>

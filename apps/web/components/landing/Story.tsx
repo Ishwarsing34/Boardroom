@@ -55,7 +55,7 @@ function AppMock({ mode, className = "" }: { mode: Mode; className?: string }) {
     "M452 172 L470 192 L488 168",
   ];
   return (
-    <div className={`relative overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0e] shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)] ${className}`} role="img" aria-label={`CanvasCraft app preview: ${mode === "all" ? "drawing, chat and replay" : mode}`}>
+    <div className={`relative overflow-hidden rounded-3xl border border-white/10 bg-[#0c0c0e] shadow-[0_40px_120px_-30px_rgba(0,0,0,.8)] ${className}`} role="img" aria-label={`Boardroom app preview: ${mode === "all" ? "drawing, chat and replay" : mode}`}>
       {/* faux toolbar */}
       <div className="relative z-30 flex h-12 items-center justify-between border-b border-white/10 bg-white/[0.02] px-4" aria-hidden>
         <div className="flex gap-1.5">

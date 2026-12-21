@@ -225,7 +225,7 @@ export default function Features() {
           </div>
           <Reveal className="md:col-span-4">
             <p className="max-w-sm text-base leading-relaxed text-white/60 md:ml-auto">
-              Sketching, talking and deciding usually live in four different tabs. CanvasCraft puts them in one room, with the owner in control of who can draw.
+              Sketching, talking and deciding usually live in four different tabs. Boardroom puts them in one room, with the owner in control of who can draw.
             </p>
           </Reveal>
         </div>

@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-CanvasCraft is a real-time collaborative whiteboard (live board sync, cursors, chat, WebRTC calls, session replay). Turborepo + pnpm 9 monorepo, Node 20+.
+Boardroom is a real-time collaborative whiteboard (live board sync, cursors, chat, WebRTC calls, session replay). Turborepo + pnpm 9 monorepo, Node 20+.
 
 ## Commands
 

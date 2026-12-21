@@ -1,6 +1,4 @@
-https://github.com/user-attachments/assets/c3e3717b-345a-4d53-bc34-d61f20764452
-
-# CanvasCraft
+# Boardroom
 
 A real-time collaborative whiteboard. Create a board, share the link, and draw together with live cursors, chat in the room, jump on a video call with screen share, and replay any recorded session stroke by stroke.
 

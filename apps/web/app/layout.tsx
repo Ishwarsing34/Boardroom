@@ -12,7 +12,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "CanvasCraft · Draw together, live",
+  title: "Boardroom · Draw together, live",
   description:
     "A real-time collaborative whiteboard with live cursors, chat, video calls and replayable sessions.",
 };
